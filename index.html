@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Create print-ready, scannable EAN-13 barcodes and download them as 300 DPI PNG files."
+    />
+    <title>Book Barcode Maker</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231d4438%22/><path stroke=%22white%22 stroke-width=%224%22 d=%22M13 15v34m8-34v34m7-34v34m10-34v34m6-34v34m7-34v34%22/></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Production tool</div>
+        <h1 id="page-title">Book Barcode<br />Maker</h1>
+        <p class="intro-copy">
+          Turn an ISBN or 13-digit EAN into a clean, print-ready barcode. Each PNG is sized to
+          <strong>2 inches wide</strong> at 300 DPI.
+        </p>
+
+        <div class="spec-list" aria-label="Output specifications">
+          <div><span>Format</span><strong>EAN-13</strong></div>
+          <div><span>Output</span><strong>PNG · 300 DPI</strong></div>
+          <div><span>Print size</span><strong>2 × 1.25 in</strong></div>
+        </div>
+      </section>
+
+      <section class="workspace" aria-labelledby="generator-title">
+        <div class="card">
+          <div class="step-heading">
+            <span class="step-number">01</span>
+            <div>
+              <h2 id="generator-title">Enter a barcode number</h2>
+              <p>Any valid 13-digit EAN or ISBN-10, with or without dashes.</p>
+            </div>
+          </div>
+
+          <form id="barcode-form" novalidate>
+            <label for="isbn">Barcode number</label>
+            <div class="input-row">
+              <input
+                id="isbn"
+                name="isbn"
+                type="text"
+                inputmode="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="978-0-306-40615-7"
+                aria-describedby="isbn-hint isbn-message"
+                maxlength="24"
+              />
+              <button type="submit">Generate</button>
+            </div>
+            <p id="isbn-hint" class="field-hint">Example: 2809339674955 or 978-0-306-40615-7</p>
+            <p id="isbn-message" class="message" role="alert" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="card preview-card">
+          <div class="step-heading compact">
+            <span class="step-number">02</span>
+            <div>
+              <h2>Preview &amp; download</h2>
+              <p>Your file includes the quiet space scanners need.</p>
+            </div>
+          </div>
+
+          <div class="preview-stage" id="preview-stage">
+            <canvas id="barcode-canvas" width="600" height="375" aria-label="Generated EAN-13 barcode preview"></canvas>
+            <div class="empty-state" id="empty-state">
+              <div class="barcode-placeholder" aria-hidden="true"></div>
+              <p>Your barcode will appear here</p>
+            </div>
+          </div>
+
+          <div class="download-row">
+            <div class="file-note">
+              <span>Ready for print</span>
+              <strong id="file-name">barcode.png</strong>
+            </div>
+            <button id="download-button" class="download-button" type="button" disabled>
+              <span aria-hidden="true">↓</span> Download PNG
+            </button>
+          </div>
+        </div>
+
+        <aside class="print-note">
+          <span class="note-icon" aria-hidden="true">i</span>
+          <p><strong>For best scanning:</strong> print at 100% or “actual size.” Don’t crop the white margins or stretch the image.</p>
+        </aside>
+      </section>
+    </main>
+    <footer>Made for reliable book labeling · No data leaves your browser</footer>
+  </body>
+</html>
